@@ -1,0 +1,21 @@
+{
+  "name": "progress-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "@whiskeysockets/baileys": "7.3.1",
+    "express": "^5.3.0",
+    "google-auth-library": "^11.4.1",
+    "pino": "^10.4.0",
+    "qrcode": "^1.5.4"
+  }
+}

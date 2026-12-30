@@ -1,0 +1,25 @@
+# Render reads this file: New > Blueprint.
+# A paid plan and a disk are needed. On the free plan the app sleeps and its files
+# are wiped, so WhatsApp would have to be linked again each time.
+services:
+  - type: web
+    name: progress-demo
+    runtime: node
+    region: singapore
+    plan: starter
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /healthz
+    autoDeployTrigger: off
+    disk:
+      name: data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - { key: NODE_ENV, value: production }
+      - { key: DATA_DIR, value: /var/data }
+      - { key: WHATSAPP_GROUPS, value: "Adani Raipur HVAC,AVPL Yadadri" }
+      - { key: APP_PASSWORD, sync: false }
+      - { key: ANTHROPIC_API_KEY, sync: false }
+      - { key: GOOGLE_SHEET_ID, sync: false }
+      - { key: GOOGLE_SERVICE_ACCOUNT_JSON, sync: false }
